@@ -1,0 +1,82 @@
+/* Personal OS — Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+
+  .app-shell.mobile-sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .app-shell.mobile-sidebar-open .sidebar-backdrop {
+    display: block;
+  }
+
+  .main-wrapper,
+  .app-shell.sidebar-collapsed .main-wrapper {
+    margin-left: 0;
+  }
+
+  .btn-icon.mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .desktop-collapse-btn {
+    display: none;
+  }
+
+  .top-header {
+    padding: 0 var(--space-4);
+  }
+
+  .header-search-trigger {
+    width: auto;
+    padding: 0 10px;
+  }
+
+  .header-search-trigger span,
+  .header-search-trigger .kbd {
+    display: none;
+  }
+
+  .header-clock {
+    display: none;
+  }
+
+  .main-content {
+    padding: var(--space-4);
+  }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .english-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sync-pill .sync-text {
+    display: none;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Personal OS — Complete Personal Operating System",
+  "short_name": "Personal OS",
+  "description": "One Dashboard. One Unified System. Complete Control.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0D0F12",
+  "theme_color": "#2563EB",
+  "orientation": "any"
+}

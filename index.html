@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal OS — One Dashboard. One Unified System. Complete Control." />
+  <meta name="theme-color" content="#2563EB" />
+  <title>Personal OS — Unified Command Center</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/modules.css" />
+  <link rel="stylesheet" href="css/english-learning.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <div class="brand-logo" aria-hidden="true">P</div>
+          <div class="brand-text">
+            <span class="brand-name">Personal OS</span>
+            <span class="brand-tagline">One Unified System</span>
+          </div>
+        </div>
+        <button type="button" class="btn-icon desktop-collapse-btn" id="sidebar-collapse-btn" title="Toggle Sidebar (Alt+B)" aria-label="Toggle Sidebar">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar" aria-hidden="true">SR</div>
+        <div class="sidebar-footer-text" style="min-width:0;">
+          <div id="sidebar-user-name" style="font-weight:600; font-size:0.8125rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Saydur</div>
+          <div id="sidebar-version-label" class="text-xs text-muted" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Personal OS • v1.0.0</div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-left">
+          <button type="button" class="btn-icon mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Navigation Menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="header-breadcrumb">
+            <span class="text-muted">Personal OS</span>
+            <span class="text-muted">/</span>
+            <span id="header-breadcrumb-title">Dashboard</span>
+          </div>
+        </div>
+
+        <button type="button" class="header-search-trigger" id="header-search-btn" aria-label="Open Global Search">
+          <i data-lucide="search" style="width:14px;height:14px;"></i>
+          <span>Search modules &amp; records...</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+
+        <div class="header-right">
+          <div class="header-clock" id="header-clock" aria-label="Current Dhaka Time">--:--:-- BST</div>
+          <button type="button" class="sync-pill" id="sync-status-pill" title="Cloud Sync &amp; Local IndexedDB Status">
+            <span class="sync-dot"></span>
+            <span class="sync-text">Local Ready</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="header-quick-capture-btn" title="Quick Capture (Alt+N)">
+            <i data-lucide="plus"></i>
+            <span>Capture</span>
+          </button>
+          <button type="button" class="btn-icon" id="header-reminders-btn" title="Reminders" aria-label="Reminders" style="position:relative;">
+            <i data-lucide="bell"></i>
+            <span id="header-reminders-badge" style="display:none; position:absolute; top:2px; right:2px; min-width:15px; height:15px; padding:0 4px; border-radius:999px; background:var(--status-danger); color:#fff; font-size:10px; align-items:center; justify-content:center;"></span>
+          </button>
+          <button type="button" class="btn-icon" id="theme-toggle-btn" title="Toggle Theme (Alt+T)" aria-label="Toggle Theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <button type="button" class="btn-icon" id="shortcuts-btn" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">
+            <i data-lucide="keyboard"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Core & Utility Scripts -->
+  <script src="js/config.js" defer></script>
+  <script src="js/utils/uuid.js" defer></script>
+  <script src="js/utils/sanitize.js" defer></script>
+  <script src="js/utils/storage.js" defer></script>
+  <script src="js/utils/date.js" defer></script>
+  <script src="js/core/event-bus.js" defer></script>
+  <script src="js/core/schema.js" defer></script>
+  <script src="js/core/db.js" defer></script>
+  <script src="js/core/theme.js" defer></script>
+  <script src="js/services/sync-service.js" defer></script>
+  <script src="js/services/automation-engine.js" defer></script>
+  <script src="js/ai/ai-provider.js" defer></script>
+  <!-- Components -->
+  <script src="js/components/toast.js" defer></script>
+  <script src="js/components/modal.js" defer></script>
+  <script src="js/components/quick-capture.js" defer></script>
+  <script src="js/components/command-palette.js" defer></script>
+  <script src="js/components/shortcuts-modal.js" defer></script>
+  <!-- Router & Modules -->
+  <script src="js/router.js" defer></script>
+  <script src="js/modules/dashboard.js" defer></script>
+  <script src="js/modules/tasks.js" defer></script>
+  <script src="js/modules/projects.js" defer></script>
+  <script src="js/modules/calendar.js" defer></script>
+  <script src="js/modules/goals.js" defer></script>
+  <script src="js/modules/ideas.js" defer></script>
+  <script src="js/modules/reminders.js" defer></script>
+  <script src="js/modules/vocabulary.js" defer></script>
+  <script src="js/modules/grammar.js" defer></script>
+  <script src="js/modules/speaking.js" defer></script>
+  <script src="js/modules/listening.js" defer></script>
+  <script src="js/modules/reading.js" defer></script>
+  <script src="js/modules/writing.js" defer></script>
+  <script src="js/modules/pronunciation.js" defer></script>
+  <script src="js/modules/english-learning.js" defer></script>
+  <script src="js/modules/ielts.js" defer></script>
+  <script src="js/modules/learning.js" defer></script>
+  <script src="js/modules/notes.js" defer></script>
+  <script src="js/modules/events.js" defer></script>
+  <script src="js/modules/contacts.js" defer></script>
+  <script src="js/modules/habits.js" defer></script>
+  <script src="js/modules/finance.js" defer></script>
+  <script src="js/modules/documents.js" defer></script>
+  <script src="js/modules/analytics.js" defer></script>
+  <script src="js/modules/ai-assistant.js" defer></script>
+  <script src="js/modules/settings.js" defer></script>
+  <script src="js/modules/module-shell.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
