@@ -1,4 +1,4 @@
-/* Personal OS — Sound Chime & Browser Notification Watcher (Asia/Dhaka) */
+/* Personal OS — Sound Chime, Browser Alerts & Reminder Auto-Sync (Asia/Dhaka) */
 (function (root) {
   'use strict';
 
@@ -99,13 +99,22 @@
         { once: true }
       );
     }
+
     if (PersonalOS.core && PersonalOS.core.events) {
       PersonalOS.core.events.on('db:change', (evt) => {
         if (evt && evt.storeName === 'Reminders') {
           checkDueReminders();
+          const syncSvc = PersonalOS.services && PersonalOS.services.sync;
+          if (syncSvc) {
+            const cfg = syncSvc.getConfig();
+            if (cfg.endpointUrl && cfg.hasToken) {
+              syncSvc.syncNow().catch(() => {});
+            }
+          }
         }
       });
     }
+
     if (watcherTimer) clearInterval(watcherTimer);
     setTimeout(checkDueReminders, 1500);
     watcherTimer = setInterval(checkDueReminders, 30000);
