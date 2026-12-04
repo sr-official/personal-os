@@ -1,4 +1,26 @@
-/* Personal OS — Responsive Breakpoints */
+/* Personal OS — Complete Responsive Stylesheet (Drop-in replacement for personal-os/css/responsive.css) */
+
+/* Base overflow guards across all viewports */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.app-shell,
+.main-wrapper,
+.main-content,
+.card,
+.dashboard-col,
+.project-card,
+.kpi-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* =========================================================
+   TABLET & SMALL LAPTOP (<= 1120px)
+   ========================================================= */
 @media (max-width: 1120px) {
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -11,12 +33,43 @@
   .settings-grid {
     grid-template-columns: 1fr;
   }
+
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-search-trigger {
+    width: 200px;
+  }
 }
 
+/* =========================================================
+   MOBILE & NARROW TABLET DRAWER BREAKPOINT (<= 860px)
+   ========================================================= */
 @media (max-width: 860px) {
+  /* Slide-over Mobile Sidebar Drawer */
   .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100vh;
+    height: 100dvh;
+    width: min(280px, 84vw) !important;
     transform: translateX(-100%);
-    width: var(--sidebar-width) !important;
+    box-shadow: var(--shadow-lg);
+    z-index: 55;
+    overflow: hidden;
+  }
+
+  .sidebar-nav {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--space-6);
   }
 
   .app-shell.mobile-sidebar-open .sidebar {
@@ -25,58 +78,471 @@
 
   .app-shell.mobile-sidebar-open .sidebar-backdrop {
     display: block;
+    z-index: 50;
+  }
+
+  /* Restore all sidebar labels inside mobile drawer even if desktop was collapsed */
+  .app-shell.sidebar-collapsed .brand-text,
+  .app-shell.sidebar-collapsed .nav-group-label,
+  .app-shell.sidebar-collapsed .nav-item-label,
+  .app-shell.sidebar-collapsed .nav-badge,
+  .app-shell.sidebar-collapsed .sidebar-footer-text {
+    display: flex;
+  }
+
+  .app-shell.sidebar-collapsed .nav-item {
+    justify-content: flex-start;
+    padding: 9px var(--space-3);
+  }
+
+  .nav-item {
+    min-height: 40px;
+    padding: 9px var(--space-3);
   }
 
   .main-wrapper,
   .app-shell.sidebar-collapsed .main-wrapper {
     margin-left: 0;
+    width: 100%;
+  }
+
+  /* Top Header — Compact Single-Line Mobile Bar */
+  .top-header {
+    padding: 0 12px;
+    gap: 8px;
+    height: 54px;
+  }
+
+  .header-left {
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
   }
 
   .btn-icon.mobile-menu-btn {
     display: inline-flex;
+    flex-shrink: 0;
   }
 
   .desktop-collapse-btn {
     display: none;
   }
 
-  .top-header {
-    padding: 0 var(--space-4);
+  /* Hide "Personal OS /" prefix on mobile so active page title fits cleanly */
+  .header-breadcrumb > span:nth-child(1),
+  .header-breadcrumb > span:nth-child(2) {
+    display: none;
+  }
+
+  .header-breadcrumb {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #header-breadcrumb-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.9375rem;
+    font-weight: 600;
   }
 
   .header-search-trigger {
-    width: auto;
-    padding: 0 10px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+    flex-shrink: 0;
   }
 
-  .header-search-trigger span,
+  .header-search-trigger > span,
   .header-search-trigger .kbd {
     display: none;
   }
 
-  .header-clock {
+  .header-clock,
+  #shortcuts-btn {
     display: none;
   }
 
-  .main-content {
-    padding: var(--space-4);
-  }
-}
-
-@media (max-width: 560px) {
-  .kpi-grid {
-    grid-template-columns: 1fr;
+  .header-right {
+    gap: 6px;
+    flex-shrink: 0;
   }
 
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-
-  .english-stat-grid {
-    grid-template-columns: 1fr;
+  .sync-pill {
+    padding: 0 8px;
+    height: 30px;
   }
 
   .sync-pill .sync-text {
     display: none;
+  }
+
+  /* Main Content Area */
+  .main-content {
+    padding: 14px;
+  }
+
+  .page-title {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  .dashboard-hero,
+  .module-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    min-height: 38px;
+  }
+
+  .hero-actions .tab-bar {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hero-actions .tab-btn {
+    flex: 1 0 auto;
+    text-align: center;
+    padding: 7px 10px;
+  }
+
+  /* Filter Toolbar & Inputs */
+  .filter-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .filter-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .filter-input {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    font-size: 16px; /* Prevents iOS Safari auto-zoom */
+  }
+
+  .filter-select {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  /* English Centre Horizontal Scrollable Tabs */
+  .english-subnav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .english-subnav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .english-tab-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 8px 12px;
+  }
+
+  /* Kanban Horizontal Snap Scroll */
+  .kanban-board {
+    grid-template-columns: repeat(5, minmax(260px, 82vw));
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 10px;
+  }
+
+  .kanban-column {
+    scroll-snap-align: start;
+    min-height: 280px;
+  }
+
+  /* Calendar Responsive Layout */
+  .cal-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .cal-toolbar > div:first-child {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .cal-toolbar .tab-bar {
+    width: 100%;
+    display: flex;
+  }
+
+  .cal-toolbar .tab-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .cal-week-grid {
+    grid-template-columns: repeat(7, minmax(220px, 78vw));
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+
+  .cal-week-col {
+    scroll-snap-align: start;
+    min-height: 200px;
+  }
+
+  /* Tables scroll safely inside container */
+  .data-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+}
+
+/* =========================================================
+   SMALL PHONES (<= 600px)
+   ========================================================= */
+@media (max-width: 600px) {
+  /* Header Quick Capture icon-only on narrow phones */
+  #header-quick-capture-btn {
+    width: 34px;
+    padding: 0;
+  }
+
+  #header-quick-capture-btn span {
+    display: none;
+  }
+
+  /* KPI Grid: 2 compact cards per row on phones (1 col on very tiny screens) */
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .kpi-card {
+    padding: 12px;
+  }
+
+  .kpi-number {
+    font-size: 1.35rem;
+  }
+
+  /* Cards & Boxes */
+  .card-header {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .card-body {
+    padding: 14px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .project-card {
+    padding: 14px;
+  }
+
+  .store-pill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Record Rows & Task Rows wrap cleanly without pushing buttons off-screen */
+  .record-row,
+  .task-row {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .record-main,
+  .task-row-main {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+
+  .record-title,
+  .task-row-title {
+    white-space: normal;
+    word-break: break-word;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .record-sub,
+  .task-row-meta {
+    word-break: break-word;
+  }
+
+  .task-row-actions,
+  .record-row > div:last-child {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  /* Habit 7-day check-in buttons wrap cleanly */
+  .habit-day-row {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  /* Month Calendar Grid fits inside phone width without overflow */
+  .cal-dow {
+    padding: 6px 2px;
+    font-size: 10px;
+  }
+
+  .cal-cell {
+    min-height: 62px;
+    padding: 4px 3px;
+    gap: 2px;
+  }
+
+  .cal-day-num {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+
+  .cal-pill {
+    font-size: 9px;
+    padding: 1px 3px;
+  }
+
+  .cal-year-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* English & Mini Stat Grids */
+  .english-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .english-stat-box {
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .mini-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .milestone-banner,
+  .word-of-day-card,
+  .bulk-bar {
+    padding: 12px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* Forms & Modals — Full-Width Touch Friendly */
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    font-size: 16px; /* Prevents iOS Safari zoom */
+    min-height: 40px;
+  }
+
+  .modal-overlay {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .modal-dialog {
+    max-width: 100% !important;
+    max-height: 92dvh;
+    border-radius: var(--radius-lg);
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 14px;
+  }
+
+  .modal-footer {
+    flex-wrap: wrap;
+  }
+
+  .modal-footer .btn {
+    flex: 1 1 auto;
+    min-height: 38px;
+  }
+
+  .flashcard-box {
+    padding: 20px 14px;
+  }
+
+  .flashcard-word {
+    font-size: 1.4rem;
+  }
+
+  .chart-container {
+    height: 200px;
+  }
+
+  /* Toast positioned cleanly across bottom on mobile */
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+}
+
+/* =========================================================
+   EXTRA-SMALL PHONES (<= 380px)
+   ========================================================= */
+@media (max-width: 380px) {
+  .kpi-grid,
+  .filter-controls,
+  .store-pill-grid,
+  .cal-year-grid,
+  .english-stat-grid {
+    grid-template-columns: 1fr;
   }
 }
