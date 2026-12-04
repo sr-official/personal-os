@@ -1,4 +1,4 @@
-/* Personal OS — Sound Chime, Browser Alerts & Reminder Auto-Sync (Asia/Dhaka) */
+/* Personal OS — Sound Chime, Mobile/Desktop Alerts & Reminder Auto-Sync (Asia/Dhaka) */
 (function (root) {
   'use strict';
 
@@ -29,6 +29,25 @@
         osc.stop(start + 0.36);
       });
     } catch (_) {}
+  }
+
+  function showSystemNotification(reminder) {
+    if (!('Notification' in root) || root.Notification.permission !== 'granted') return;
+    const title = 'Personal OS Reminder';
+    const options = {
+      body: `${reminder.title}${reminder.notes ? ' — ' + reminder.notes : ''}`,
+      tag: reminder.id,
+      renotify: true
+    };
+    if (typeof navigator !== 'undefined' && navigator.serviceWorker && navigator.serviceWorker.ready) {
+      navigator.serviceWorker.ready
+        .then((reg) => reg.showNotification(title, options))
+        .catch(() => {
+          try { new root.Notification(title, options); } catch (_) {}
+        });
+    } else {
+      try { new root.Notification(title, options); } catch (_) {}
+    }
   }
 
   function getNotifiedSet() {
@@ -81,11 +100,7 @@
       if (PersonalOS.components && PersonalOS.components.toast) {
         PersonalOS.components.toast.show(`Reminder Due: ${r.title}`, 'warning', 8000);
       }
-      if ('Notification' in root && root.Notification.permission === 'granted') {
-        new root.Notification('Personal OS Reminder', {
-          body: `${r.title}${r.notes ? ' — ' + r.notes : ''}`
-        });
-      }
+      showSystemNotification(r);
     }
 
     if (changed) saveNotifiedSet(notified);

@@ -1,5 +1,5 @@
 /* Personal OS — Offline-First Static Shell Service Worker (v1.0.0 Complete) */
-const CACHE_NAME = 'personal-os-shell-v10';
+const CACHE_NAME = 'personal-os-shell-v11';
 const SHELL_ASSETS = [
   './',
   './index.html',

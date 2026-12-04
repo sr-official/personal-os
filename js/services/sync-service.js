@@ -1,12 +1,20 @@
-/* Personal OS — Google Sheets Apps Script Sync & Conflict Resolution Service (Milestone 5) */
+/* Personal OS — Google Sheets Apps Script Sync & Conflict Resolution Service */
 (function (root) {
   'use strict';
 
   const PersonalOS = (root.PersonalOS = root.PersonalOS || {});
   PersonalOS.services = PersonalOS.services || {};
 
-  // Runtime-only session token (never hardcoded in source code)
+  const TOKEN_STORAGE_KEY = 'personal_os_sync_token';
   let sessionToken = '';
+
+  function getActiveToken() {
+    if (sessionToken) return sessionToken;
+    if (PersonalOS.utils && PersonalOS.utils.storage) {
+      return PersonalOS.utils.storage.get(TOKEN_STORAGE_KEY, '');
+    }
+    return '';
+  }
 
   function validateEndpointUrl(url) {
     if (!url || typeof url !== 'string') return false;
@@ -26,7 +34,7 @@
     return {
       endpointUrl: PersonalOS.utils.storage.get(keys.SYNC_ENDPOINT_URL, ''),
       lastSyncAt: PersonalOS.utils.storage.get(keys.SYNC_LAST_AT, ''),
-      hasToken: Boolean(sessionToken)
+      hasToken: Boolean(getActiveToken())
     };
   }
 
@@ -38,17 +46,18 @@
     PersonalOS.utils.storage.set(PersonalOS.CONFIG.STORAGE_KEYS.SYNC_ENDPOINT_URL, cleaned);
     if (typeof token === 'string' && token.trim().length > 0) {
       sessionToken = token.trim();
+      PersonalOS.utils.storage.set(TOKEN_STORAGE_KEY, sessionToken);
     }
     return getConfig();
   }
 
   function clearSessionToken() {
     sessionToken = '';
+    if (PersonalOS.utils && PersonalOS.utils.storage) {
+      PersonalOS.utils.storage.remove(TOKEN_STORAGE_KEY);
+    }
   }
 
-  /**
-   * Pure optimistic conflict detection between local and remote versions of a record.
-   */
   function reconcileRecords(localRecord, remoteRecord) {
     if (!localRecord) return { decision: 'take_remote', reason: 'missing_local' };
     if (!remoteRecord) return { decision: 'keep_local', reason: 'missing_remote' };
@@ -78,11 +87,12 @@
 
   async function postToAppsScript(action, payload = {}) {
     const cfg = getConfig();
+    const token = getActiveToken();
     if (!validateEndpointUrl(cfg.endpointUrl)) {
       throw new Error('Google Apps Script Web App URL is not configured.');
     }
-    if (!sessionToken) {
-      throw new Error('Enter your Apps Script access token in Settings for this session.');
+    if (!token) {
+      throw new Error('Enter your Apps Script access token in Settings.');
     }
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       throw new Error('Offline — changes remain safely queued in IndexedDB.');
@@ -91,7 +101,7 @@
     const response = await fetch(cfg.endpointUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(Object.assign({ action, token: sessionToken }, payload))
+      body: JSON.stringify(Object.assign({ action, token }, payload))
     });
 
     if (!response.ok) {
@@ -116,7 +126,6 @@
       return { pushed: 0, conflicts: 0 };
     }
 
-    // Deduplicate latest mutation per (storeName, entityId)
     const latestMap = new Map();
     for (const item of pending) {
       latestMap.set(`${item.storeName}:${item.entityId}`, item);
@@ -140,7 +149,6 @@
       (res.conflicts || []).map((c) => `${c.storeName}:${c.id}`)
     );
 
-    // Mark conflicts in SyncQueue for manual resolution
     for (const conflict of res.conflicts || []) {
       const qItem = latestMap.get(`${conflict.storeName}:${conflict.id}`);
       if (qItem) {
@@ -151,7 +159,6 @@
       }
     }
 
-    // Mark successfully applied pending queue items as synced
     for (const item of pending) {
       const key = `${item.storeName}:${item.entityId}`;
       if (!conflictKeySet.has(key)) {
@@ -217,7 +224,7 @@
       const localRec = await db.getById(qItem.storeName, qItem.entityId, true);
       if (localRec) {
         const cfg = getConfig();
-        if (validateEndpointUrl(cfg.endpointUrl) && sessionToken) {
+        if (validateEndpointUrl(cfg.endpointUrl) && getActiveToken()) {
           await postToAppsScript('push', {
             mutations: [{ storeName: qItem.storeName, record: localRec, force: true }]
           });
