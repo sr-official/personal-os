@@ -13,7 +13,7 @@
       const AudioCtx = root.AudioContext || root.webkitAudioContext;
       if (!AudioCtx) return;
       const ctx = new AudioCtx();
-      const notes = [880, 1174.66]; // Gentle two-tone chime (A5 -> D6)
+      const notes = [880, 1174.66];
       notes.forEach((freq, i) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -28,9 +28,7 @@
         osc.start(start);
         osc.stop(start + 0.36);
       });
-    } catch (_) {
-      // Browser blocked autoplay before user interaction
-    }
+    } catch (_) {}
   }
 
   function getNotifiedSet() {
@@ -53,7 +51,7 @@
       timeZone: tz,
       hour: '2-digit',
       minute: '2-digit',
-      hour12: false
+      hourCycle: 'h23'
     }).formatToParts(new Date());
     const h = parts.find((p) => p.type === 'hour')?.value || '00';
     const m = parts.find((p) => p.type === 'minute')?.value || '00';
@@ -101,8 +99,15 @@
         { once: true }
       );
     }
+    if (PersonalOS.core && PersonalOS.core.events) {
+      PersonalOS.core.events.on('db:change', (evt) => {
+        if (evt && evt.storeName === 'Reminders') {
+          checkDueReminders();
+        }
+      });
+    }
     if (watcherTimer) clearInterval(watcherTimer);
-    setTimeout(checkDueReminders, 2000);
+    setTimeout(checkDueReminders, 1500);
     watcherTimer = setInterval(checkDueReminders, 30000);
   }
 
