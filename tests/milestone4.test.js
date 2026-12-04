@@ -70,9 +70,9 @@ async function runTests() {
   });
 
   await test('IELTS overall band calculator rounds to nearest 0.5 accurately', () => {
-    assert.strictEqual(ieltsModule.calculateOverallBand(7.0, 7.5, 6.5, 7.0), 7.0);
-    assert.strictEqual(ieltsModule.calculateOverallBand(7.5, 7.5, 7.0, 7.0), 7.5); // 7.25 -> 7.5
-    assert.strictEqual(ieltsModule.calculateOverallBand(6.5, 6.5, 6.0, 6.5), 6.5); // 6.375 -> 6.5
+    assert.strictEqual(ieltsModule.calculateOverallBand(8.5, 9.0, 8.0, 8.5), 8.5);
+    assert.strictEqual(ieltsModule.calculateOverallBand(8.5, 8.5, 8.0, 8.0), 8.5); // 8.25 -> 8.5
+    assert.strictEqual(ieltsModule.calculateOverallBand(9.0, 8.5, 8.0, 8.0), 8.5); // 8.375 -> 8.5
   });
 
   await test('Personal Finance BDT summary separates Income, Expenses, and Savings', () => {

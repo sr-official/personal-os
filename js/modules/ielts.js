@@ -179,7 +179,7 @@
       PersonalOS.core.db.getAll('IELTSMockTests')
     ]);
 
-    const targetBand = PersonalOS.utils.storage.get(PersonalOS.CONFIG.STORAGE_KEYS.IELTS_TARGET_BAND, '7.5');
+    const targetBand = PersonalOS.utils.storage.get(PersonalOS.CONFIG.STORAGE_KEYS.IELTS_TARGET_BAND, '8.5');
     const examDate = PersonalOS.utils.storage.get(PersonalOS.CONFIG.STORAGE_KEYS.IELTS_EXAM_DATE, '');
     const latestMock = mocks[0] || null;
 

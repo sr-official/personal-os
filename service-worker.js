@@ -1,5 +1,5 @@
 /* Personal OS — Offline-First Static Shell Service Worker (v1.0.0 Complete) */
-const CACHE_NAME = 'personal-os-shell-v6';
+const CACHE_NAME = 'personal-os-shell-v8';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -24,6 +24,7 @@ const SHELL_ASSETS = [
   './js/core/db.js',
   './js/core/theme.js',
   './js/services/sync-service.js',
+  './js/services/notification-service.js',
   './js/services/automation-engine.js',
   './js/ai/ai-provider.js',
   './js/components/toast.js',

@@ -68,7 +68,7 @@
         <form id="goal-editor-form">
           <div class="form-group">
             <label class="form-label" for="gf-title">Goal Title</label>
-            <input class="form-input" id="gf-title" type="text" required value="${esc(goal.title)}" placeholder="e.g., Achieve IELTS Overall Band 7.5" />
+            <input class="form-input" id="gf-title" type="text" required value="${esc(goal.title)}" placeholder="e.g., Achieve IELTS Overall Band 8.5" />
           </div>
           <div class="form-group">
             <label class="form-label" for="gf-desc">Description &amp; Why It Matters</label>

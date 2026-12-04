@@ -167,7 +167,7 @@
     const totalHours = (totalMins / 60).toFixed(1);
 
     const selfLevel = PersonalOS.utils.storage.get(PersonalOS.CONFIG.STORAGE_KEYS.ENGLISH_LEVEL, 'Not Set (Self-Assessed)');
-    const targetLevel = PersonalOS.utils.storage.get(PersonalOS.CONFIG.STORAGE_KEYS.ENGLISH_TARGET, 'C1 / IELTS 7.5+');
+    const targetLevel = PersonalOS.utils.storage.get(PersonalOS.CONFIG.STORAGE_KEYS.ENGLISH_TARGET, 'C1 / IELTS 8.5+');
 
     el.innerHTML = `
       <div class="kpi-grid">
